@@ -18,7 +18,8 @@
             --tangerine-soft: #EEF5FC;
             --text-main: #1a1a1a;
             --text-muted: #555555;
-            --whatsapp-green: #25D366;
+            --whatsapp-blue: #1B74E4;
+            --whatsapp-blue-hover: #155CB8;
             --badge-red: #e63946;
             --border-color: #B6D0E8;
         }
@@ -59,7 +60,7 @@
             border-bottom: 1px solid var(--border-color);
             position: relative;
             z-index: 100;
-            box-shadow: 0 4px 15px rgba(35, 94, 158, 0.1);
+            box-shadow: 0 4px 15px rgba(35, 94, 158, 0.12);
             flex-wrap: wrap;
             width: 100%;
             max-width: 100vw;
@@ -87,7 +88,7 @@
             padding: 0;
             background-color: #ffffff;
             border: 2px solid var(--accent-primary);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 8px rgba(25, 70, 119, 0.15);
         }
 
         .brand-container h2 {
@@ -119,8 +120,8 @@
 
         .search-container input:focus {
             outline: none;
-            border-color: var(--tangerine-primary);
-            box-shadow: 0 0 8px rgba(249, 115, 22, 0.22);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 8px rgba(35, 94, 158, 0.24);
         }
 
         .search-icon {
@@ -140,7 +141,7 @@
             background: white;
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(4, 120, 87, 0.14);
+            box-shadow: 0 10px 30px rgba(35, 94, 158, 0.16);
             max-height: 360px;
             overflow-y: auto;
             z-index: 1000;
@@ -151,7 +152,7 @@
             display: flex;
             align-items: center;
             padding: 12px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #e6eff8;
             cursor: pointer;
             transition: background 0.2s;
         }
@@ -170,7 +171,7 @@
             object-fit: cover;
             border-radius: 6px;
             margin-right: 15px;
-            border: 1px solid #eee;
+            border: 1px solid #e6eff8;
             flex-shrink: 0;
         }
 
@@ -191,7 +192,7 @@
         .search-view-all {
             padding: 11px 14px;
             border: 0;
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
             border-radius: 0 0 10px 10px;
             cursor: pointer;
@@ -202,7 +203,7 @@
         }
 
         .search-view-all:hover {
-            background: var(--tangerine-hover);
+            background: var(--accent-hover);
         }
 
         /* Namma Karnataka Section */
@@ -227,10 +228,10 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--accent-primary);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 8px rgba(25, 70, 119, 0.15);
         }
 
-        /* Animated Heritage Hero Banner */
+        /* Animated Heritage Hero Banner — Bright Royal Blue & Gold Contrast */
         .animated-hero-banner {
             position: relative;
             width: 100%;
@@ -238,9 +239,9 @@
             border-radius: 16px;
             overflow: hidden;
             margin: 2rem 0 1.5rem 0;
-            box-shadow: 0 15px 35px rgba(25, 70, 119, 0.22);
-            border: 2px solid var(--border-color);
-            background: linear-gradient(135deg, #163b63 0%, #235E9E 100%);
+            box-shadow: 0 16px 38px rgba(20, 82, 168, 0.28);
+            border: 2px solid #8EC0F2;
+            background: linear-gradient(135deg, #104999 0%, #1E73E8 100%);
             display: flex;
             align-items: center;
             justify-content: flex-start;
@@ -254,6 +255,7 @@
             height: 100%;
             object-fit: cover;
             object-position: center 22%;
+            filter: brightness(1.07) contrast(1.08) saturate(1.18);
             animation: kenBurnsHero 18s ease-in-out infinite alternate;
             z-index: 1;
         }
@@ -278,9 +280,10 @@
             height: 100%;
             background: linear-gradient(
                 90deg,
-                rgba(13, 35, 62, 0.86) 0%,
-                rgba(25, 70, 119, 0.52) 48%,
-                rgba(25, 70, 119, 0.08) 100%
+                rgba(11, 59, 138, 0.84) 0%,
+                rgba(24, 98, 201, 0.48) 44%,
+                rgba(30, 115, 232, 0.08) 72%,
+                rgba(255, 255, 255, 0) 100%
             );
             z-index: 2;
         }
@@ -294,7 +297,7 @@
             background: linear-gradient(
                 120deg,
                 rgba(255, 255, 255, 0) 0%,
-                rgba(251, 146, 60, 0.18) 50%,
+                rgba(255, 224, 102, 0.22) 50%,
                 rgba(255, 255, 255, 0) 100%
             );
             animation: heroShimmer 7s ease-in-out infinite;
@@ -332,72 +335,75 @@
 
         .hero-tag {
             display: inline-block;
-            background: rgba(255, 215, 100, 0.2);
-            border: 1px solid rgba(255, 215, 100, 0.65);
-            color: #FFE082;
-            padding: 5px 14px;
+            background: rgba(11, 59, 138, 0.72);
+            border: 1.5px solid #FFD43B;
+            color: #FFE066;
+            padding: 6px 16px;
             border-radius: 30px;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             margin-bottom: 14px;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(11, 59, 138, 0.25);
         }
 
         .hero-content h2 {
-            font-size: 2.6rem;
-            color: #ffffff;
+            font-size: 2.65rem;
+            color: #FFFFFF;
             margin-bottom: 12px;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+            letter-spacing: 0.8px;
+            line-height: 1.18;
+            text-shadow: 0 4px 16px rgba(9, 41, 97, 0.55);
         }
 
         .hero-content p {
-            color: #ECFDF5;
+            color: #F4F9FF;
             font-size: 1.05rem;
+            font-weight: 400;
             line-height: 1.6;
-            margin-bottom: 22px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 24px;
+            text-shadow: 0 2px 10px rgba(9, 41, 97, 0.5);
         }
 
         .hero-cta-btn {
-            background: linear-gradient(135deg, #F4C44E 0%, #D99B26 100%);
-            color: #111111;
+            background: linear-gradient(135deg, #FFE066 0%, #F59F00 100%);
+            color: #0B2545;
             border: none;
-            padding: 12px 28px;
+            padding: 13px 30px;
             border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.98rem;
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 22px rgba(245, 159, 0, 0.42);
+            transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
         }
 
         .hero-cta-btn:hover {
+            filter: brightness(1.06);
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 26px rgba(245, 159, 0, 0.55);
         }
 
         /* Present Stock Notice Block Below Hero Banner */
         .present-stock-notice {
             background: #ffffff;
-            border: 2px solid var(--tangerine-primary);
+            border: 2px solid var(--accent-primary);
             border-radius: 14px;
             padding: 14px 20px;
             margin: 0 0 18px 0;
             text-align: center;
             color: var(--accent-primary);
             font-size: 1.02rem;
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.14);
+            box-shadow: 0 4px 14px rgba(35, 94, 158, 0.14);
             cursor: pointer;
             transition: transform 0.2s, background-color 0.2s, color 0.2s;
             width: 100%;
         }
 
         .present-stock-notice:hover {
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
             transform: translateY(-1px);
         }
@@ -480,7 +486,7 @@
             margin: 18px 0 22px;
             box-sizing: border-box;
             width: 100%;
-            box-shadow: 0 3px 12px rgba(4, 120, 87, 0.06);
+            box-shadow: 0 3px 12px rgba(35, 94, 158, 0.08);
         }
 
         .advanced-filters .form-group {
@@ -513,9 +519,9 @@
         }
 
         .filter-reset-btn {
-            border: 1.5px solid var(--tangerine-primary);
+            border: 1.5px solid var(--accent-primary);
             background: #ffffff;
-            color: var(--tangerine-primary);
+            color: var(--accent-primary);
             border-radius: 9px;
             padding: 0 18px;
             height: 50px;
@@ -527,7 +533,7 @@
         }
 
         .filter-reset-btn:hover {
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
         }
 
@@ -572,7 +578,7 @@
             border-radius: 12px;
             padding: 12px 16px;
             margin: 1.5rem 0 1rem 0;
-            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.06);
+            box-shadow: 0 4px 12px rgba(35, 94, 158, 0.08);
             width: 100%;
         }
 
@@ -640,7 +646,7 @@
             text-align: center;
             padding: 22px;
             color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.8);
             border: 1px dashed var(--border-color);
             border-radius: 10px;
         }
@@ -651,7 +657,7 @@
         }
 
         .view-all-btn {
-            background-color: var(--tangerine-primary);
+            background-color: var(--accent-primary);
             color: white;
             border: none;
             padding: 15px 40px;
@@ -659,12 +665,12 @@
             border-radius: 30px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.28);
+            box-shadow: 0 4px 15px rgba(35, 94, 158, 0.28);
             transition: transform 0.3s, background 0.3s;
         }
 
         .view-all-btn:hover {
-            background-color: var(--tangerine-hover);
+            background-color: var(--accent-hover);
             transform: translateY(-3px);
         }
 
@@ -682,7 +688,7 @@
         .skeleton-img {
             width: 100%;
             height: 320px;
-            background: linear-gradient(90deg, #ECFDF5 25%, #D1FAE5 50%, #ECFDF5 75%);
+            background: linear-gradient(90deg, #EEF5FC 25%, #D6E7F7 50%, #EEF5FC 75%);
             background-size: 200% 100%;
             animation: skeletonPulse 1.4s ease-in-out infinite;
         }
@@ -697,7 +703,7 @@
         .skeleton-line {
             height: 14px;
             border-radius: 6px;
-            background: linear-gradient(90deg, #ECFDF5 25%, #D1FAE5 50%, #ECFDF5 75%);
+            background: linear-gradient(90deg, #EEF5FC 25%, #D6E7F7 50%, #EEF5FC 75%);
             background-size: 200% 100%;
             animation: skeletonPulse 1.4s ease-in-out infinite;
         }
@@ -726,7 +732,7 @@
 
         .product-card:hover {
             transform: scale(1.04) translateY(-8px);
-            box-shadow: 0 18px 36px rgba(4, 120, 87, 0.16);
+            box-shadow: 0 18px 36px rgba(35, 94, 158, 0.18);
             z-index: 2;
         }
 
@@ -750,8 +756,8 @@
             position: relative;
             width: 100%;
             height: 280px;
-            background-color: #f8faf9;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%23047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>');
+            background-color: #f4f8fc;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%23235E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>');
             background-repeat: no-repeat;
             background-position: center;
         }
@@ -765,8 +771,8 @@
             height: 100%;
             object-fit: cover;
             border-bottom: 1px solid var(--border-color);
-            transition: opacity 0.25s ease-in-out;
             opacity: 1;
+            will-change: contents;
         }
 
         .product-img.loaded {
@@ -777,7 +783,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid var(--border-color);
             border-radius: 50%;
             width: 32px;
@@ -789,8 +795,8 @@
             font-size: 1rem;
             color: var(--accent-primary);
             z-index: 5;
-            transition: background 0.3s, color 0.3s;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: background 0.18s, color 0.18s;
+            box-shadow: 0 2px 5px rgba(25, 70, 119, 0.14);
         }
 
         .carousel-btn:hover {
@@ -821,14 +827,14 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.65);
-            border: 1px solid rgba(4, 120, 87, 0.35);
-            transition: background 0.3s;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(35, 94, 158, 0.4);
+            transition: background 0.2s, transform 0.2s;
         }
 
         .dot.active {
-            background: var(--tangerine-primary);
-            border-color: var(--tangerine-primary);
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             transform: scale(1.25);
         }
 
@@ -865,7 +871,7 @@
         }
 
         .rating-line {
-            color: var(--tangerine-primary);
+            color: var(--accent-primary);
             font-size: 0.92rem;
             letter-spacing: 1px;
             margin: 3px 0 10px;
@@ -937,7 +943,7 @@
         .whatsapp-btn {
             flex: 1;
             padding: 11px;
-            background-color: var(--whatsapp-green);
+            background-color: var(--whatsapp-blue);
             color: white;
             text-align: center;
             text-decoration: none;
@@ -954,7 +960,7 @@
         }
 
         .whatsapp-btn:hover {
-            background-color: #1ebd5a;
+            background-color: var(--whatsapp-blue-hover);
         }
 
         .share-btn {
@@ -990,7 +996,7 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            box-shadow: 0 8px 24px rgba(4, 120, 87, 0.35);
+            box-shadow: 0 8px 24px rgba(25, 70, 119, 0.35);
             font-weight: 600;
             font-size: 0.98rem;
             transition: transform 0.25s, background-color 0.25s;
@@ -1019,7 +1025,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(6, 46, 36, 0.55);
+            background: rgba(13, 35, 62, 0.58);
             backdrop-filter: blur(3px);
             z-index: 2500;
             justify-content: flex-end;
@@ -1036,7 +1042,7 @@
             background: #ffffff;
             display: flex;
             flex-direction: column;
-            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+            box-shadow: -8px 0 30px rgba(13, 35, 62, 0.22);
             animation: slideInCart 0.28s ease-out;
         }
 
@@ -1093,7 +1099,7 @@
             display: flex;
             gap: 12px;
             padding: 12px 0;
-            border-bottom: 1px solid #eef5f2;
+            border-bottom: 1px solid #e5eff9;
             align-items: center;
         }
 
@@ -1141,7 +1147,7 @@
         }
 
         .qty-box button {
-            background: #ECFDF5;
+            background: #EEF5FC;
             border: none;
             width: 28px;
             height: 28px;
@@ -1169,7 +1175,7 @@
         .cart-drawer-footer {
             padding: 1.25rem 1.5rem;
             border-top: 1px solid var(--border-color);
-            background: #F4FBF8;
+            background: #EEF5FC;
         }
 
         .cart-total-row {
@@ -1191,7 +1197,7 @@
         .cart-wa-checkout-btn {
             width: 100%;
             padding: 13px;
-            background-color: var(--tangerine-primary);
+            background-color: var(--whatsapp-blue);
             color: #ffffff;
             border: none;
             border-radius: 8px;
@@ -1203,7 +1209,7 @@
         }
 
         .cart-wa-checkout-btn:hover {
-            background-color: var(--tangerine-hover);
+            background-color: var(--whatsapp-blue-hover);
         }
 
         .cart-clear-btn {
@@ -1222,13 +1228,13 @@
             position: fixed;
             bottom: 90px;
             right: 24px;
-            background: #064E3B;
+            background: #194677;
             color: #ffffff;
             padding: 10px 18px;
             border-radius: 30px;
             font-size: 0.88rem;
             font-weight: 500;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 6px 18px rgba(13, 35, 62, 0.28);
             z-index: 2600;
             opacity: 0;
             pointer-events: none;
@@ -1250,7 +1256,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(6, 46, 36, 0.72);
+            background: rgba(13, 35, 62, 0.72);
             backdrop-filter: blur(5px);
             z-index: 2000;
             justify-content: center;
@@ -1267,7 +1273,7 @@
             max-height: 85vh;
             overflow-y: auto;
             position: relative;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 25px 50px rgba(13, 35, 62, 0.28);
             animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
@@ -1280,7 +1286,7 @@
             max-height: 85vh;
             overflow-y: auto;
             position: relative;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 25px 50px rgba(13, 35, 62, 0.28);
             animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: left;
         }
@@ -1315,7 +1321,7 @@
 
         .policy-highlight-box {
             background: var(--tangerine-soft);
-            border-left: 4px solid var(--tangerine-primary);
+            border-left: 4px solid var(--accent-primary);
             padding: 12px 15px;
             border-radius: 6px;
             margin: 12px 0 16px 0;
@@ -1344,8 +1350,8 @@
         }
 
         .brand-item:hover {
-            border-color: var(--tangerine-primary);
-            box-shadow: 0 8px 16px rgba(4, 120, 87, 0.15);
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 16px rgba(35, 94, 158, 0.18);
             transform: translateY(-4px);
         }
 
@@ -1378,7 +1384,7 @@
         }
 
         .back-btn:hover {
-            color: var(--tangerine-primary);
+            color: var(--accent-hover);
         }
 
         .product-detail-layout {
@@ -1390,7 +1396,7 @@
             border: 1px solid var(--border-color);
             padding: 2.5rem;
             margin-bottom: 4rem;
-            box-shadow: 0 10px 30px rgba(4, 120, 87, 0.08);
+            box-shadow: 0 10px 30px rgba(35, 94, 158, 0.1);
             width: 100%;
             max-width: 100%;
             overflow: hidden;
@@ -1436,12 +1442,12 @@
             border-radius: 6px;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: border-color 0.3s;
+            transition: border-color 0.2s;
         }
 
         .detail-thumbnails img.active,
         .detail-thumbnails img:hover {
-            border-color: var(--tangerine-primary);
+            border-color: var(--accent-primary);
         }
 
         .detail-categories {
@@ -1511,15 +1517,15 @@
         }
 
         .stock-in {
-            background-color: #ECFDF5;
-            color: #047857;
-            border: 1px solid #A7F3D0;
+            background-color: #EEF5FC;
+            color: #235E9E;
+            border: 1px solid #B6D0E8;
         }
 
         .stock-out {
-            background-color: #FFF7ED;
-            color: #C2410C;
-            border: 1px solid #FED7AA;
+            background-color: #FDECEC;
+            color: #b91c1c;
+            border: 1px solid #f5c2c7;
         }
 
         .detail-brand-cat {
@@ -1618,7 +1624,7 @@
             display: block;
             width: 60px;
             height: 3px;
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             margin: 15px auto 0;
         }
 
@@ -1662,7 +1668,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.96);
+            background: rgba(10, 22, 38, 0.96);
             z-index: 5000;
             align-items: center;
             justify-content: center;
@@ -1749,7 +1755,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(209, 250, 229, 0.95);
+            background: rgba(214, 231, 247, 0.95);
             z-index: 200;
             justify-content: center;
             align-items: center;
@@ -1760,7 +1766,7 @@
             padding: 2.5rem;
             border-radius: 12px;
             border: 1.5px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(4, 120, 87, 0.16);
+            box-shadow: 0 10px 30px rgba(35, 94, 158, 0.18);
             text-align: center;
             width: 90%;
             max-width: 400px;
@@ -1826,7 +1832,7 @@
         }
 
         .logout-btn:hover {
-            background: var(--tangerine-hover);
+            background: #b91c1c;
         }
 
         .view-store-btn {
@@ -1857,7 +1863,7 @@
             padding: 2rem;
             border-radius: 12px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 15px rgba(4, 120, 87, 0.06);
+            box-shadow: 0 4px 15px rgba(35, 94, 158, 0.08);
             max-width: 900px;
             margin: 0 auto;
             width: 100%;
@@ -1876,8 +1882,8 @@
 
         .minimize-section-btn {
             background: var(--tangerine-soft);
-            color: var(--tangerine-primary);
-            border: 1px solid var(--tangerine-primary);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
             border-radius: 20px;
             padding: 4px 13px;
             font-size: 0.82rem;
@@ -1888,7 +1894,7 @@
         }
 
         .minimize-section-btn:hover {
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
         }
 
@@ -1912,7 +1918,7 @@
             padding: 11px 12px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            background: #F4FBF8;
+            background: #EEF5FC;
             font-family: inherit;
             font-size: 0.92rem;
         }
@@ -1958,7 +1964,7 @@
             border: 1px solid var(--border-color);
             border-radius: 8px;
             font-size: 0.92rem;
-            background: #F4FBF8;
+            background: #EEF5FC;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
@@ -1971,7 +1977,7 @@
             font-size: 0.9rem;
             font-weight: 500;
             color: var(--text-main);
-            background: #F4FBF8;
+            background: #EEF5FC;
             cursor: pointer;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -1981,15 +1987,15 @@
             outline: none;
             border-color: var(--accent-primary);
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+            box-shadow: 0 0 0 3px rgba(35, 94, 158, 0.14);
         }
 
         .inventory-search-clear-btn {
             display: none;
             padding: 10px 14px;
-            border: 1px solid var(--tangerine-primary);
+            border: 1px solid var(--accent-primary);
             background: var(--tangerine-soft);
-            color: var(--tangerine-primary);
+            color: var(--accent-primary);
             border-radius: 8px;
             font-size: 0.85rem;
             font-weight: 600;
@@ -1998,7 +2004,7 @@
         }
 
         .inventory-search-clear-btn:hover {
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
         }
 
@@ -2008,7 +2014,7 @@
             padding: 20px;
             text-align: center;
             border-radius: 8px;
-            background: #F4FBF8;
+            background: #EEF5FC;
             cursor: pointer;
             margin-bottom: 10px;
         }
@@ -2056,7 +2062,7 @@
 
         .cover-badge {
             display: inline-block;
-            background: var(--tangerine-primary);
+            background: var(--accent-primary);
             color: #ffffff;
             border-radius: 20px;
             padding: 3px 8px;
@@ -2067,7 +2073,7 @@
 
         .move-image-btn {
             border: 1px solid var(--border-color);
-            background: #ECFDF5;
+            background: #EEF5FC;
             border-radius: 6px;
             padding: 7px 10px;
             cursor: pointer;
@@ -2110,14 +2116,14 @@
             font-weight: 600;
             padding: 3px 10px;
             border-radius: 20px;
-            background: #ECFDF5;
-            color: #047857;
+            background: #EEF5FC;
+            color: #235E9E;
             margin-top: 4px;
         }
 
         .sync-status-badge.local-only {
-            background: var(--tangerine-soft);
-            color: var(--tangerine-hover);
+            background: #D6E7F7;
+            color: #194677;
         }
 
         .reset-analytics-btn {
@@ -2150,7 +2156,7 @@
             border-radius: 12px;
             border: 1px solid var(--border-color);
             text-align: center;
-            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.04);
+            box-shadow: 0 4px 12px rgba(35, 94, 158, 0.06);
             min-width: 0;
             width: 100%;
         }
@@ -2186,7 +2192,7 @@
         }
 
         .inventory-count-badge {
-            background: #ECFDF5;
+            background: #EEF5FC;
             color: var(--accent-primary);
             border: 1px solid var(--border-color);
             padding: 4px 12px;
@@ -2197,7 +2203,7 @@
 
         .visitor-badge {
             display: inline-block;
-            background: #ECFDF5;
+            background: #EEF5FC;
             color: var(--accent-primary);
             border: 1px solid var(--border-color);
             padding: 2px 8px;
@@ -2315,7 +2321,7 @@
 
         .present-stock-inline-btn {
             color: var(--accent-primary);
-            background: #ECFDF5;
+            background: #EEF5FC;
             border: 1px solid var(--border-color);
             border-radius: 5px;
             padding: 3px 9px;
@@ -2333,9 +2339,9 @@
         }
 
         .present-stock-inline-btn.in-stock {
-            color: var(--tangerine-hover);
-            background: var(--tangerine-soft);
-            border-color: #FED7AA;
+            color: var(--accent-hover);
+            background: #D6E7F7;
+            border-color: var(--accent-primary);
         }
 
         .present-stock-inline-btn.in-stock:hover {
@@ -2371,7 +2377,7 @@
             max-width: 780px;
             margin: 0 auto 2.5rem auto;
             padding: 2rem 2.2rem;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             display: grid;
@@ -2408,14 +2414,14 @@
         }
 
         .footer-col ul li a:hover {
-            color: var(--tangerine-primary);
+            color: var(--accent-primary);
             padding-left: 4px;
         }
 
         .footer-social h4 {
             font-size: 1.1rem;
             margin-bottom: 1rem;
-            color: #064E3B;
+            color: #194677;
         }
 
         .social-links {
@@ -2438,7 +2444,7 @@
         }
 
         .social-links a:hover {
-            color: var(--tangerine-primary);
+            color: var(--accent-primary);
         }
 
         .insta-link {
@@ -2524,9 +2530,9 @@
             .hero-gradient-overlay {
                 background: linear-gradient(
                     0deg,
-                    rgba(6, 46, 36, 0.92) 0%,
-                    rgba(4, 120, 87, 0.65) 55%,
-                    rgba(4, 120, 87, 0.1) 100%
+                    rgba(11, 59, 138, 0.9) 0%,
+                    rgba(24, 98, 201, 0.55) 52%,
+                    rgba(255, 255, 255, 0) 100%
                 );
             }
             .hero-content {
@@ -2744,7 +2750,7 @@
 
         <div class="karnataka-pride">
             <span>Namma Karnataka</span>
-            <img src="karnataka-map.jpg" alt="Karnataka Map" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\' fill=\\'%23047857\\'><path d=\\'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z\\'/></svg>';">
+            <img src="karnataka-map.jpg" alt="Karnataka Map" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\' fill=\\'%23235E9E\\'><path d=\\'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z\\'/></svg>';">
         </div>
     </header>
 
@@ -3259,6 +3265,75 @@
         let analyticsCloudSynced = false;
 
         /* =========================================
+           FAST IMAGE PRELOAD CACHE (ZERO-LAG ARROWS)
+           ========================================= */
+
+        const preloadedImageCache = new Map();
+
+        function preloadSingleImage(url) {
+            if (!url || preloadedImageCache.has(url)) return;
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = url;
+            if (typeof img.decode === 'function') {
+                img.decode().catch(() => {});
+            }
+            preloadedImageCache.set(url, img);
+        }
+
+        function preloadProductImages(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !Array.isArray(product.images)) return;
+            product.images.forEach(preloadSingleImage);
+        }
+
+        function resolveAbsoluteImageUrl(imgUrl) {
+            if (!imgUrl) return '';
+            try {
+                return new URL(imgUrl, window.location.href).href;
+            } catch (err) {
+                return imgUrl;
+            }
+        }
+
+        function enquireProductOnWhatsApp(e, productId, explicitImageIndex = null) {
+            if (e) e.stopPropagation();
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            let imgIndex = 0;
+            if (explicitImageIndex !== null && !isNaN(explicitImageIndex)) {
+                imgIndex = explicitImageIndex;
+            } else if (e && e.target) {
+                const card = e.target.closest('.product-card');
+                const carousel = card ? card.querySelector('.carousel-container') : null;
+                if (carousel) {
+                    imgIndex = parseInt(carousel.getAttribute('data-current-index')) || 0;
+                }
+            }
+
+            const sale = parseFloat(product.salePrice) || 0;
+            const selectedImg = (product.images && product.images[imgIndex])
+                ? product.images[imgIndex]
+                : ((product.images && product.images[0]) ? product.images[0] : 'logo.jpeg');
+            const imageLink = resolveAbsoluteImageUrl(selectedImg);
+
+            const lines = [
+                `Hello K-Gadgets! I want to enquire about this product:`,
+                ``,
+                `*Product:* ${product.title}`,
+                `*Brand:* ${product.brand}`,
+                `*Category:* ${product.category}`,
+                `*Price:* ₹${sale}`,
+                `*Product Photo:* ${imageLink}`
+            ];
+
+            logAnalytics('Enquiry', product.title);
+            const encodedMsg = encodeURIComponent(lines.join('\n'));
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`, '_blank');
+        }
+
+        /* =========================================
            WHATSAPP SHOPPING CART ENGINE
            ========================================= */
 
@@ -3300,6 +3375,7 @@
                 cart.push({
                     id: product.id,
                     title: product.title,
+                    brand: product.brand || '',
                     category: product.category,
                     price: parseFloat(product.salePrice) || 0,
                     image: (product.images && product.images[0]) ? product.images[0] : 'logo.jpeg',
@@ -3398,7 +3474,14 @@
             const grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             let lines = ["Hello K-Gadgets! I would like to place a prepaid order for the following items:\n"];
             cart.forEach((item, idx) => {
-                lines.push(`${idx + 1}. ${item.title} (${item.category}) x ${item.qty} — ₹${item.price * item.qty}`);
+                const liveProduct = products.find(p => p.id === item.id);
+                const imgSource = (liveProduct && liveProduct.images && liveProduct.images[0])
+                    ? liveProduct.images[0]
+                    : (item.image || 'logo.jpeg');
+                const imageLink = resolveAbsoluteImageUrl(imgSource);
+
+                lines.push(`${idx + 1}. *${item.title}* (${item.category}) x ${item.qty} — ₹${item.price * item.qty}`);
+                lines.push(`   Photo: ${imageLink}`);
             });
             lines.push(`\n*Grand Total: ₹${grandTotal}*`);
             lines.push("Please share payment details to confirm my order.");
@@ -4341,7 +4424,7 @@
             }
         });
 
-        /* Immediate + Viewport Image Activation */
+        /* Immediate + Viewport Image Activation & Background Preloading */
         const lazyImageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -4350,10 +4433,12 @@
                         img.src = img.dataset.src;
                     }
                     img.classList.add('loaded');
+                    const pid = Number(img.dataset.productId);
+                    if (pid) preloadProductImages(pid);
                     observer.unobserve(img);
                 }
             });
-        }, { rootMargin: "400px 0px" });
+        }, { rootMargin: "450px 0px" });
 
         function setupLazyLoading() {
             document.querySelectorAll('.product-img').forEach(img => {
@@ -4410,20 +4495,19 @@
             if (product.images.length > 1) {
                 let dotsHTML = product.images.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('');
                 carouselControls = `
-                    <button class="carousel-btn left" onclick="changeImage(event, ${product.id}, -1)">❮</button>
-                    <button class="carousel-btn right" onclick="changeImage(event, ${product.id}, 1)">❯</button>
+                    <button class="carousel-btn left" onclick="changeImage(event, ${product.id}, -1)" aria-label="Previous image">❮</button>
+                    <button class="carousel-btn right" onclick="changeImage(event, ${product.id}, 1)" aria-label="Next image">❯</button>
                     <div class="carousel-dots">${dotsHTML}</div>
                 `;
             }
 
             const cleanTitle = product.title.replace(/'/g, "\\'");
-            const message = encodeURIComponent(`Hello K-Gadgets! I want to enquire about the ${product.title} (${product.category}) priced at ₹${sale}.`);
 
             return `
-                <div class="product-card" onclick="openProductDetail(${product.id})">
+                <div class="product-card" onclick="openProductDetail(${product.id})" onmouseenter="preloadProductImages(${product.id})" ontouchstart="preloadProductImages(${product.id})">
                     ${badgeHTML}
                     <div class="carousel-container" data-current-index="0">
-                        <img src="${imgData}" data-src="${imgData}" class="product-img loaded" onerror="this.src='logo.jpeg'">
+                        <img src="${imgData}" data-src="${imgData}" data-product-id="${product.id}" decoding="async" class="product-img loaded" onerror="this.src='logo.jpeg'">
                         ${carouselControls}
                     </div>
                     <div class="product-info">
@@ -4437,7 +4521,7 @@
                                 🛒 Add to Cart
                             </button>
                             <div class="action-row-secondary">
-                                <button onclick="logAnalytics('Enquiry', '${cleanTitle}'); window.open('https://wa.me/${WHATSAPP_NUMBER}?text=${message}', '_blank'); event.stopPropagation();" class="whatsapp-btn">
+                                <button onclick="enquireProductOnWhatsApp(event, ${product.id})" class="whatsapp-btn">
                                     💬 Enquire
                                 </button>
                                 <button onclick="shareProduct(event, '${cleanTitle}', '${product.category}', '${sale}')" class="share-btn" title="Share this product">
@@ -4660,15 +4744,20 @@
             const container = e.target.closest('.carousel-container');
             if (!container) return;
 
+            const total = product.images.length;
             let currentIndex = parseInt(container.getAttribute('data-current-index')) || 0;
-            currentIndex += step;
-            if (currentIndex >= product.images.length) currentIndex = 0;
-            if (currentIndex < 0) currentIndex = product.images.length - 1;
+            currentIndex = (currentIndex + step + total) % total;
 
             container.setAttribute('data-current-index', currentIndex);
+
+            const nextSrc = product.images[currentIndex];
             const imgEl = container.querySelector('.product-img');
-            imgEl.src = product.images[currentIndex];
+            imgEl.src = nextSrc;
             imgEl.classList.add('loaded');
+
+            // Ensure adjacent images are already warm in browser cache for instant next click
+            preloadSingleImage(product.images[(currentIndex + 1) % total]);
+            preloadSingleImage(product.images[(currentIndex - 1 + total) % total]);
 
             const dots = container.querySelectorAll('.dot');
             dots.forEach((dot, index) => {
@@ -4705,6 +4794,7 @@
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
+            preloadProductImages(productId);
             currentDetailImageIndex = 0;
             logAnalytics('View', product.title);
 
@@ -4726,12 +4816,12 @@
                 `;
             }
 
-            let galleryHTML = `<img src="${product.images[0]}" alt="${escapeHTML(product.title)}" id="detail-main-img" class="detail-main-img loaded" onclick="openProductLightbox(${product.id}, currentDetailImageIndex)">`;
+            let galleryHTML = `<img src="${product.images[0]}" alt="${escapeHTML(product.title)}" id="detail-main-img" class="detail-main-img loaded" decoding="async" onclick="openProductLightbox(${product.id}, currentDetailImageIndex)">`;
             let thumbnailsHTML = '';
             if (product.images.length > 1) {
                 thumbnailsHTML = `<div class="detail-thumbnails">` +
                     product.images.map((img, idx) =>
-                        `<img src="${img}" class="thumb-img ${idx === 0 ? 'active' : ''}" onmouseover="setDetailImage('${img}', this, ${idx})" onclick="setDetailImage('${img}', this, ${idx})">`
+                        `<img src="${img}" decoding="async" class="thumb-img ${idx === 0 ? 'active' : ''}" onmouseover="setDetailImage('${img}', this, ${idx})" onclick="setDetailImage('${img}', this, ${idx})">`
                     ).join('') + `</div>`;
             }
 
@@ -4751,8 +4841,6 @@
             let catButtonsHTML = categoriesList.map(cat => `<button onclick="navigateAndFilter('${cat}')">${catLabels[cat]}</button>`).join('');
 
             const cleanTitle = product.title.replace(/'/g, "\\'");
-            const message = encodeURIComponent(`Hello K-Gadgets! I want to enquire about the ${product.title} (${product.category}) priced at ₹${sale}.`);
-            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
             document.getElementById('detail-dynamic-content').innerHTML = `
                 <div class="product-detail-layout">
@@ -4781,7 +4869,7 @@
                                 🛒 Add to Cart
                             </button>
                             <div class="detail-action-secondary">
-                                <button onclick="logAnalytics('Enquiry', '${cleanTitle}'); window.open('${waLink}', '_blank');" class="whatsapp-btn" style="padding: 14px; font-size: 1.05rem;">
+                                <button onclick="enquireProductOnWhatsApp(event, ${product.id}, currentDetailImageIndex)" class="whatsapp-btn" style="padding: 14px; font-size: 1.05rem;">
                                     💬 Enquire on WhatsApp
                                 </button>
                                 <button onclick="shareProduct(null, '${cleanTitle}', '${product.category}', '${sale}')" class="share-btn" style="padding: 14px 18px;" title="Share this product">
@@ -4858,6 +4946,7 @@
 
         /* Full-Screen Zoomable Product Image Viewer */
         function openProductLightbox(id, index = 0) {
+            preloadProductImages(id);
             currentLightboxProductId = id;
             currentLightboxIndex = index;
             resetLightboxZoom();
@@ -5123,7 +5212,7 @@
                 if (log.action === 'Share') sharesCount++;
 
                 let actionColor = 'var(--text-main)';
-                if (log.action === 'Enquiry') actionColor = 'var(--tangerine-primary)';
+                if (log.action === 'Enquiry') actionColor = 'var(--whatsapp-blue)';
                 if (log.action === 'Share') actionColor = 'var(--accent-primary)';
 
                 const vidText = log.visitorId || 'VIS-LEGACY';
@@ -5328,7 +5417,7 @@
 
             btn.disabled = false;
             btn.innerText = "✓ Saved Successfully";
-            btn.style.backgroundColor = "#047857";
+            btn.style.backgroundColor = "#194677";
             setTimeout(() => {
                 btn.innerText = "Upload to Store";
                 btn.style.backgroundColor = "var(--accent-primary)";
