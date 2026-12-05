@@ -143,7 +143,7 @@
         .action-row-secondary { display: flex; gap: 8px; width: 100%; }
         .add-cart-btn { width: 100%; padding: 11px; background-color: var(--accent-primary); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 0.25s, transform 0.2s; }
         .add-cart-btn:hover { background-color: var(--accent-hover); }
-        .whatsapp-btn { flex: 1; padding: 11px; background-color: var(--whatsapp-green); color: white; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 500; transition: background-color 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; border: none; font-size: 0.95rem; }
+        .whatsapp-btn { flex: 1; padding: 11px 8px; background-color: var(--whatsapp-green); color: white; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 500; transition: background-color 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; border: none; font-size: 0.88rem; white-space: nowrap; }
         .whatsapp-btn:hover { background-color: #1ebd5a; }
         .share-btn { padding: 11px 12px; background-color: var(--bg-primary); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
         .share-btn:hover { background: var(--border-color); }
@@ -1073,13 +1073,30 @@
 
         function checkoutCartOnWhatsApp() {
             if (cart.length === 0) return;
+
+            const storeUrl = window.location.origin || "https://kaccessories.vercel.app";
             const grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            let lines = ["Hello K-Accessories! I would like to place a prepaid order for the following items:\n"];
+            let lines = ["Hello *K-Accessories*! I would like to place a prepaid order for the following items:\n"];
+
             cart.forEach((item, idx) => {
-                lines.push(`${idx + 1}. ${item.title} (${item.category}) x ${item.qty} — ₹${item.price * item.qty}`);
+                const liveProd = products.find(p => p.id === item.id);
+                const brand = liveProd ? liveProd.brand : "K-Accessories";
+                const stock = liveProd ? (liveProd.stockStatus || "In Stock") : "In Stock";
+                const rawImg = (liveProd && liveProd.images && liveProd.images[0]) ? liveProd.images[0] : item.image;
+                const imgUrl = rawImg && rawImg.startsWith('http') ? rawImg : `${storeUrl}/${rawImg || 'logo.jpeg'}`;
+                const prodLink = `${storeUrl}/#product-${item.id}`;
+
+                lines.push(`*${idx + 1}. ${item.title}*`);
+                lines.push(`• Brand: ${brand}`);
+                lines.push(`• Category: ${item.category}`);
+                lines.push(`• Quantity: ${item.qty} × ₹${item.price} = *₹${item.price * item.qty}*`);
+                lines.push(`• Status: ${stock}`);
+                lines.push(`• Product Link: ${prodLink}`);
+                lines.push(`• Product Picture: ${imgUrl}\n`);
             });
-            lines.push(`\n*Grand Total: ₹${grandTotal}*`);
-            lines.push("Please share payment details to confirm my order.");
+
+            lines.push(`*Grand Total: ₹${grandTotal}* (Inclusive of all taxes)`);
+            lines.push("Please share prepaid payment details to confirm my order.");
 
             const summaryLabel = `Cart Order (${cart.length} item${cart.length > 1 ? 's' : ''} - ₹${grandTotal})`;
             logAnalytics('Enquiry', summaryLabel);
@@ -1169,7 +1186,7 @@
                 title: "Frequently Asked Questions",
                 body: `
                     <p><strong>1. Do you offer Cash on Delivery (COD)?</strong><br>No, only prepaid orders are deliverable all over India.</p>
-                    <p><strong>2. How do I place an order?</strong><br>Add items to your Cart or click <em>Enquire</em> on any product to message us directly on WhatsApp (+91 7899285830). We will confirm availability and share prepaid payment details.</p>
+                    <p><strong>2. How do I place an order?</strong><br>Add items to your Cart or click <em>Enquire on WhatsApp</em> on any product to message us directly on WhatsApp (+91 7899285830). We will confirm availability and share prepaid payment details.</p>
                     <p><strong>3. What if my product arrives damaged or defective?</strong><br>Share a continuous unboxing video within 24 hours of delivery on WhatsApp. Returns/replacements apply only on damaged or defective items with a valid unboxing video.</p>
                     <p><strong>4. How long does delivery take?</strong><br>Orders typically arrive within 4–7 business days anywhere in India.</p>
                 `
@@ -1967,6 +1984,37 @@
             return `<div class="rating-line">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))} <small>${avg.toFixed(1)} (${count})</small></div>`;
         }
 
+        /* Complete Product Details + Picture Link Builder for WhatsApp */
+        function buildSingleProductWhatsAppURL(product) {
+            const storeUrl = window.location.origin || "https://kaccessories.vercel.app";
+            const regular = parseFloat(product.originalPrice) || 0;
+            const sale = parseFloat(product.salePrice) || 0;
+            const stock = product.stockStatus || "In Stock";
+            const rawImg = (product.images && product.images[0]) ? product.images[0] : 'logo.jpeg';
+            const imgUrl = rawImg.startsWith('http') ? rawImg : `${storeUrl}/${rawImg}`;
+            const prodLink = `${storeUrl}/#product-${product.id}`;
+
+            let lines = [
+                "Hello *K-Accessories*! I want to enquire / order this product:\n",
+                `*Product:* ${product.title}`,
+                `*Brand:* ${product.brand}`,
+                `*Category:* ${product.category}`,
+                regular > sale ? `*Price:* ₹${sale} (MRP: ₹${regular})` : `*Price:* ₹${sale}`,
+                `*Availability:* ${stock}`,
+                `*Product Link:* ${prodLink}`,
+                `*Product Picture:* ${imgUrl}`
+            ];
+
+            if (product.description) {
+                const shortDesc = product.description.length > 180
+                    ? product.description.slice(0, 177) + "..."
+                    : product.description;
+                lines.push(`*Details:* ${shortDesc}`);
+            }
+
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
         /* Product Card Generator */
         function generateProductCardHTML(product) {
             const regular = parseFloat(product.originalPrice) || 0;
@@ -1999,7 +2047,7 @@
             }
 
             const cleanTitle = product.title.replace(/'/g, "\\'");
-            const message = encodeURIComponent(`Hello K-Accessories! I want to enquire about the ${product.title} (${product.category}) priced at ₹${sale}.`);
+            const waCardLink = buildSingleProductWhatsAppURL(product);
 
             return `
                 <div class="product-card" onclick="openProductDetail(${product.id})">
@@ -2019,8 +2067,8 @@
                                 🛒 Add to Cart
                             </button>
                             <div class="action-row-secondary">
-                                <button onclick="logAnalytics('Enquiry', '${cleanTitle}'); window.open('https://wa.me/${WHATSAPP_NUMBER}?text=${message}', '_blank'); event.stopPropagation();" class="whatsapp-btn">
-                                    💬 Enquire on Whatsapp
+                                <button onclick="logAnalytics('Enquiry', '${cleanTitle}'); window.open('${waCardLink}', '_blank'); event.stopPropagation();" class="whatsapp-btn">
+                                    💬 Enquire on WhatsApp
                                 </button>
                                 <button onclick="shareProduct(event, '${cleanTitle}', '${product.category}', '${sale}')" class="share-btn" title="Share this product">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2300,8 +2348,7 @@
             let catButtonsHTML = categoriesList.map(cat => `<button onclick="navigateAndFilter('${cat}')">${catLabels[cat]}</button>`).join('');
 
             const cleanTitle = product.title.replace(/'/g, "\\'");
-            const message = encodeURIComponent(`Hello K-Accessories! I want to enquire about the ${product.title} (${product.category}) priced at ₹${sale}.`);
-            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+            const waLink = buildSingleProductWhatsAppURL(product);
 
             document.getElementById('detail-dynamic-content').innerHTML = `
                 <div class="product-detail-layout">
